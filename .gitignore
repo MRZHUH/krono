@@ -1,0 +1,18 @@
+# Build artifacts
+.build/
+.swiftpm/
+dist/
+DerivedData/
+*.xcworkspace/
+*.xcodeproj/
+*.zip
+*.dmg
+
+# Local databases & runtime files
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# macOS metadata
+.DS_Store
+._*
