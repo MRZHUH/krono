@@ -5,7 +5,7 @@
 <h1 align="center">Krono</h1>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  <a href="https://krono.opri.si">Website</a> · <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
