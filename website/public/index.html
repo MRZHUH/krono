@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krono — Native macOS Historical Performance Monitor &amp; Read-Only MCP</title>
+  <meta name="description" content="A 1.9 MB native macOS task manager, 30-day historical performance rewind monitor, disk space tracker, and built-in read-only MCP server written in pure Swift 6." />
+  <meta property="og:title" content="Krono — Rewind your Mac's performance" />
+  <meta property="og:description" content="1.9 MB pure Swift 6 macOS monitor with 30-day SQLite history, disk space drop tracking, self-overhead observability, and a built-in read-only MCP server." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://krono.opri.si" />
+  <meta property="og:image" content="https://krono.opri.si/images/history-cpu.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/images/icon.png" />
+  <link rel="apple-touch-icon" href="/images/icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Krono home">
+        <img src="/images/icon.png" alt="" width="28" height="28" />
+        <span class="brand-name">Krono</span>
+        <span class="brand-version">v0.3.0</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#mcp" data-i18n="navMcp">MCP</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="https://github.com/MRZHUH/krono" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">中文</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/MRZHUH/krono/releases/download/v0.3.0/Krono-v0.3.0-macos-arm64.zip" data-i18n="navDownload">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Rewind your Mac's performance.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            A 1.9 MB native macOS monitor written in pure Swift 6. Krono records CPU, memory, GPU, disk space, and top processes to local SQLite so you can pinpoint what froze your Mac ten minutes ago—or let your AI agent investigate through a built-in read-only MCP server.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/MRZHUH/krono/releases/download/v0.3.0/Krono-v0.3.0-macos-arm64.zip">
+              <span data-i18n="downloadBtn">Download for macOS</span>
+              <span class="btn-meta">v0.3.0 · 1.2 MB zip</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/MRZHUH/krono" target="_blank" rel="noreferrer" data-i18n="githubBtn">View source on GitHub</a>
+          </div>
+
+          <dl class="spec-strip" aria-label="Technical specifications">
+            <div>
+              <dt data-i18n="specPlatformLabel">Platform</dt>
+              <dd>macOS 14+ (Apple Silicon)</dd>
+            </div>
+            <div>
+              <dt data-i18n="specBundleLabel">App bundle</dt>
+              <dd class="num">1.9 MB</dd>
+            </div>
+            <div>
+              <dt data-i18n="specStackLabel">Stack</dt>
+              <dd data-i18n="specStackVal">Pure Swift 6, zero dependencies</dd>
+            </div>
+            <div>
+              <dt data-i18n="specStorageLabel">Telemetry</dt>
+              <dd data-i18n="specStorageVal">100% local SQLite, MIT</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-section" aria-label="Product screenshots">
+      <div class="container">
+        <div class="stage-shell">
+          <div class="stage-header">
+            <div class="stage-tabs" role="tablist" aria-label="Application views">
+              <button class="stage-tab is-active" type="button" role="tab" aria-selected="true" data-view="cpu" data-i18n="tabCpu">CPU Peak Rewind</button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-view="disk" data-i18n="tabDisk">Disk Space Drop</button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-view="perf" data-i18n="tabPerf">Live &amp; Self-Overhead</button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-view="menubar" data-i18n="tabMenubar">Menu Bar Popover</button>
+            </div>
+            <div class="stage-readout" aria-live="polite">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="stage-telemetry" class="num">Pinned 13:32:10 · CPU 85.7% · swift-frontend 262.3%</span>
+            </div>
+          </div>
+
+          <div class="stage-viewport" id="stage-viewport">
+            <img
+              id="stage-image"
+              src="/images/history-cpu.png"
+              alt="Krono historical rewind view pinned on a CPU peak"
+              width="2432"
+              height="1740"
+            />
+          </div>
+
+          <div class="stage-footer">
+            <p id="stage-caption">
+              Click or drag anywhere on the timeline to lock a timestamp, reveal sleep and downtime gaps, and inspect the busiest processes in that window.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featuresHeading">Built to answer what happened, without getting in the way.</h2>
+          <p data-i18n="featuresIntro">
+            Live monitors only help if you happen to be staring at them during a freeze. Krono keeps a compact rolling record on disk and stays out of your CPU budget.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-item">
+            <h3 data-i18n="feat1Title">30-day interactive history</h3>
+            <p data-i18n="feat1Body">
+              Writes raw high-precision samples to local SQLite (WAL mode) for 24 hours, then automatically rolls up older history into 1-minute buckets retained for 30 days. Sleep and downtime gaps are shaded clearly instead of interpolated over.
+            </p>
+          </article>
+
+          <article class="feature-item">
+            <h3 data-i18n="feat2Title">Disk space tracking without background crawling</h3>
+            <p data-i18n="feat2Body">
+              Continuously records root volume free space so you can jump straight to sudden drops and see which process was writing heavily at that minute. When you need directory sizes, trigger an on-demand hotspot scan for Caches, Developer, Downloads, and Trash.
+            </p>
+          </article>
+
+          <article class="feature-item">
+            <h3 data-i18n="feat3Title">Self-overhead accountability</h3>
+            <p data-i18n="feat3Body">
+              Every sample records Krono's own CPU percentage, physical memory footprint, and sampling latency. Close the main window to pause heavy UI lists and charts while keeping background recording alive from the menu bar.
+            </p>
+          </article>
+
+          <article class="feature-item">
+            <h3 data-i18n="feat4Title">Direct Mach, IOKit, and libproc telemetry</h3>
+            <p data-i18n="feat4Body">
+              Reads per-core CPU, memory pressure, Apple Silicon GPU utilization, flat or tree process lists, TCP/UDP ports, and open file holders directly through native macOS APIs—no Electron, no WebView, and no spawning external shell tools.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp" class="section section-alt">
+      <div class="container">
+        <div class="mcp-layout">
+          <div class="mcp-copy">
+            <h2 data-i18n="mcpHeading">Ask your AI why your Mac slowed down.</h2>
+            <p data-i18n="mcpIntro">
+              The same <code>Krono</code> binary includes a read-only stdio JSON-RPC 2.0 MCP server (<code>--mcp</code>). No network ports, no write permissions, and ~4 MB process overhead—connect it to Codex, Claude Desktop, or Cursor to inspect historical spikes and disk drops directly.
+            </p>
+
+            <ul class="tool-list">
+              <li>
+                <code>investigate_lag</code>
+                <span data-i18n="toolLag">Finds recent CPU, memory, GPU, or disk-space spikes and attributes them to top processes.</span>
+              </li>
+              <li>
+                <code>query_history</code>
+                <span data-i18n="toolHistory">Returns time-range summaries, gaps, and peak moments across all recorded metrics.</span>
+              </li>
+              <li>
+                <code>get_system_status</code>
+                <span data-i18n="toolStatus">Reads live CPU, memory pressure, disk capacity, network, GPU, thermal, and battery state.</span>
+              </li>
+              <li>
+                <div class="tool-names"><code>list_processes</code> · <code>list_ports</code> · <code>find_file_holders</code></div>
+                <span data-i18n="toolInspect">Inspects active processes, listening sockets, and processes holding a given file path.</span>
+              </li>
+              <li>
+                <code>get_self_overhead</code>
+                <span data-i18n="toolSelf">Audits Krono's own CPU, memory, sampling time, and SQLite database size.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <div class="code-tabs" role="tablist" aria-label="MCP client configuration">
+                <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-mcp="codex">Codex</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-mcp="claude">Claude Desktop</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-mcp="cursor">Cursor</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="mcp-code" data-i18n="copyBtn">Copy</button>
+            </div>
+            <div class="code-path" id="mcp-path">~/.codex/config.toml</div>
+            <pre><code id="mcp-code">[mcp_servers.krono]
+command = "/Applications/Krono.app/Contents/MacOS/Krono"
+args = ["--mcp"]</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="installHeading">Install in seconds.</h2>
+          <p data-i18n="installIntro">
+            Download the prebuilt Apple Silicon bundle from GitHub Releases, or compile locally in about 15 seconds with Xcode Command Line Tools.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-col">
+            <h3 data-i18n="installPrebuiltTitle">Prebuilt macOS app (v0.3.0)</h3>
+            <p data-i18n="installPrebuiltBody">
+              Unzip <code>Krono-v0.3.0-macos-arm64.zip</code> and move <code>Krono.app</code> into <code>/Applications</code>. Because the release uses local ad-hoc signing instead of Apple Developer notarization, clear the quarantine attribute once before first launch:
+            </p>
+            <div class="cmd-box">
+              <pre><code id="cmd-quarantine">xattr -dr com.apple.quarantine /Applications/Krono.app
+open /Applications/Krono.app</code></pre>
+              <button class="copy-btn copy-btn-light" type="button" data-copy-target="cmd-quarantine" data-i18n="copyBtn">Copy</button>
+            </div>
+            <p class="install-links">
+              <a href="https://github.com/MRZHUH/krono/releases/download/v0.3.0/Krono-v0.3.0-macos-arm64.zip" data-i18n="linkZip">Download Krono-v0.3.0-macos-arm64.zip</a>
+              <a href="https://github.com/MRZHUH/krono/releases/tag/v0.3.0" target="_blank" rel="noreferrer" data-i18n="linkRelease">Release notes &amp; SHA-256</a>
+            </p>
+          </div>
+
+          <div class="install-col">
+            <h3 data-i18n="installSourceTitle">Build from source</h3>
+            <p data-i18n="installSourceBody">
+              Compiles directly with <code>swiftc</code> using zero third-party packages and leaves almost no temporary build footprint on disk:
+            </p>
+            <div class="cmd-box">
+              <pre><code id="cmd-source">git clone https://github.com/MRZHUH/krono.git
+cd krono
+./scripts/build-app.sh --install
+open /Applications/Krono.app</code></pre>
+              <button class="copy-btn copy-btn-light" type="button" data-copy-target="cmd-source" data-i18n="copyBtn">Copy</button>
+            </div>
+            <p class="install-note" data-i18n="installNote">
+              Requires macOS 14+ and Xcode Command Line Tools. Runs under standard user permissions without root.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="/images/icon.png" alt="" width="22" height="22" />
+        <span data-i18n="footerPrivacy">100% local SQLite storage at ~/Library/Application Support/Krono/history.sqlite. Zero telemetry.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MRZHUH/krono" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/MRZHUH/krono/releases" target="_blank" rel="noreferrer">Releases</a>
+        <a href="https://github.com/MRZHUH/krono/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
